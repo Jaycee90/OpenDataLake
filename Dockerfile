@@ -17,6 +17,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application source code
 COPY src/ ./src/
 
+# Copy SQL scripts for database initialization
+COPY sql/ ./sql/
+
 # Make the src directory available for Python imports
 ENV PYTHONPATH=/datalake/src
 

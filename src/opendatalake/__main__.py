@@ -3,7 +3,7 @@
 import argparse
 from sqlalchemy import text
 import os
-from opendatalake.database.database_session import create_database_engine, create_database_tables, create_session_factory
+from opendatalake.database.database_session import create_database_engine, create_database_tables, create_session_factory, create_materialized_views
 from opendatalake.config.settings import Settings
 from opendatalake.repositories.event_repo import EventRepository
 from opendatalake.repositories.analytics_repo import AnalyticsRepository
@@ -58,9 +58,10 @@ def main() -> None:
     # Configures PostgreSQL connectivity
     engine = create_database_engine(settings)
 
-    #3. create_database_tables(engine)
+    #3. create_database_tables(engine) and create_materialized_views(engine)
     # Creates missing registered tables
     create_database_tables(engine)  # Create database tables if they don't exist
+    create_materialized_views(engine)
 
 
     # 4. create_session_factory(engine)

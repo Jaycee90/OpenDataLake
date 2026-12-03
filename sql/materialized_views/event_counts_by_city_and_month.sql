@@ -10,6 +10,6 @@ GROUP BY
     city,
     DATE_TRUNC('month', event_date);
 
-SELECT *
-FROM analytics.event_counts_by_city_and_month
-ORDER BY event_month, city;
+-- SELECT *
+-- FROM analytics.event_counts_by_city_and_month
+-- ORDER BY event_month, city;
